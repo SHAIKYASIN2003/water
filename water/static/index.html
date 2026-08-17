@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality AI Agent | Environmental Risk Assessment</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Water AI Agent</h1>
+                <span class="sub-title">Environmental Risk & Potability Intelligence</span>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="pill-badge badge-cyan"><i class="fa-solid fa-microchip"></i> DNN | TabNet | FT-Transformer</span>
+            <span class="pill-badge badge-gold"><i class="fa-solid fa-bullseye"></i> 85%+ Accuracy Target</span>
+            <span class="pill-badge badge-green"><i class="fa-solid fa-shield-halved"></i> WHO Standards</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-single">
+                <i class="fa-solid fa-flask-vial"></i> Single Sample Analyzer
+            </button>
+            <button class="tab-btn" data-tab="tab-batch">
+                <i class="fa-solid fa-file-csv"></i> Batch CSV Predictor
+            </button>
+            <button class="tab-btn" data-tab="tab-benchmark">
+                <i class="fa-solid fa-chart-line"></i> Model Benchmark
+            </button>
+            <button class="tab-btn" data-tab="tab-pipeline">
+                <i class="fa-solid fa-gears"></i> Feature Pipeline
+            </button>
+        </nav>
+
+        <!-- TAB 1: SINGLE SAMPLE ANALYZER -->
+        <section id="tab-single" class="tab-content active">
+            <div class="analyzer-grid">
+                <!-- Parameters Controls Panel -->
+                <div class="glass-card controls-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-sliders"></i> Water Quality Parameters</h2>
+                        <button id="reset-params-btn" class="btn-secondary"><i class="fa-solid fa-rotate-left"></i> Reset Defaults</button>
+                    </div>
+                    <form id="water-params-form" class="params-form">
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="ph"><i class="fa-solid fa-vial"></i> pH Level</label>
+                                <span class="val-display" id="ph-val">7.20</span>
+                            </div>
+                            <input type="range" id="ph" min="0" max="14" step="0.1" value="7.2">
+                            <span class="guideline-text">WHO Safe Limit: 6.5 – 8.5 pH</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Hardness"><i class="fa-solid fa-cube"></i> Hardness (mg/L)</label>
+                                <span class="val-display" id="Hardness-val">196</span>
+                            </div>
+                            <input type="range" id="Hardness" min="40" max="350" step="1" value="196">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 300 mg/L</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Solids"><i class="fa-solid fa-filter-circle-dollar"></i> Solids / TDS (ppm)</label>
+                                <span class="val-display" id="Solids-val">22000</span>
+                            </div>
+                            <input type="range" id="Solids" min="500" max="60000" step="500" value="22000">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 1000 ppm</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Chloramines"><i class="fa-solid fa-atom"></i> Chloramines (ppm)</label>
+                                <span class="val-display" id="Chloramines-val">7.10</span>
+                            </div>
+                            <input type="range" id="Chloramines" min="0" max="14" step="0.1" value="7.1">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 4.0 ppm</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Sulfate"><i class="fa-solid fa-box-tissue"></i> Sulfate (mg/L)</label>
+                                <span class="val-display" id="Sulfate-val">333</span>
+                            </div>
+                            <input type="range" id="Sulfate" min="100" max="500" step="1" value="333">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 250 mg/L</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Conductivity"><i class="fa-solid fa-bolt"></i> Conductivity (µS/cm)</label>
+                                <span class="val-display" id="Conductivity-val">426</span>
+                            </div>
+                            <input type="range" id="Conductivity" min="100" max="800" step="1" value="426">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 800 µS/cm</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Organic_carbon"><i class="fa-solid fa-leaf"></i> Organic Carbon (ppm)</label>
+                                <span class="val-display" id="Organic_carbon-val">14.20</span>
+                            </div>
+                            <input type="range" id="Organic_carbon" min="0" max="30" step="0.2" value="14.2">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 4.0 ppm</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Trihalomethanes"><i class="fa-solid fa-triangle-exclamation"></i> Trihalomethanes (µg/L)</label>
+                                <span class="val-display" id="Trihalomethanes-val">66.4</span>
+                            </div>
+                            <input type="range" id="Trihalomethanes" min="0" max="140" step="0.5" value="66.4">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 80 µg/L</span>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="Turbidity"><i class="fa-solid fa-smog"></i> Turbidity (NTU)</label>
+                                <span class="val-display" id="Turbidity-val">3.90</span>
+                            </div>
+                            <input type="range" id="Turbidity" min="0" max="7" step="0.1" value="3.9">
+                            <span class="guideline-text">WHO Safe Limit: &lt; 5.0 NTU</span>
+                        </div>
+
+                        <button type="button" id="analyze-btn" class="btn-primary">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Water & Predict Risk
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Analysis Results Panel -->
+                <div class="results-column">
+                    <!-- Risk Score & Level Card -->
+                    <div class="glass-card risk-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-gauge-high"></i> Environmental Risk Index</h2>
+                            <span id="risk-badge" class="risk-badge badge-green">Low Risk (Potable)</span>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge-wrapper">
+                                <svg class="gauge-svg" viewBox="0 0 200 120">
+                                    <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" />
+                                    <path id="gauge-fill" class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+                                </svg>
+                                <div class="gauge-score-box">
+                                    <span id="risk-score-value">0.0</span>
+                                    <span class="scale">/ 100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="potability-status-box">
+                            <div class="status-title">Classification Status</div>
+                            <div id="potability-text" class="status-result">Potable (Safe to Consume)</div>
+                            <div id="confidence-text" class="status-confidence">Ensemble Confidence: --%</div>
+                        </div>
+                    </div>
+
+                    <!-- Model Probability Breakdown -->
+                    <div class="glass-card models-card">
+                        <h3><i class="fa-solid fa-network-wired"></i> Deep Learning Model Probabilities</h3>
+                        <div class="model-prob-bars">
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>Deep Neural Network (DNN)</span>
+                                    <span id="dnn-prob-val">0.0%</span>
+                                </div>
+                                <div class="progress-track"><div id="dnn-progress" class="progress-fill fill-cyan"></div></div>
+                            </div>
+
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>TabNet Classifier</span>
+                                    <span id="tabnet-prob-val">0.0%</span>
+                                </div>
+                                <div class="progress-track"><div id="tabnet-progress" class="progress-fill fill-gold"></div></div>
+                            </div>
+
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>FT-Transformer</span>
+                                    <span id="ft-prob-val">0.0%</span>
+                                </div>
+                                <div class="progress-track"><div id="ft-progress" class="progress-fill fill-green"></div></div>
+                            </div>
+
+                            <div class="prob-item">
+                                <div class="prob-label">
+                                    <span>Weighted Soft-Ensemble</span>
+                                    <span id="ensemble-prob-val">0.0%</span>
+                                </div>
+                                <div class="progress-track"><div id="ensemble-progress" class="progress-fill fill-blue"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WHO Parameter Violations -->
+                    <div class="glass-card violations-card">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> WHO Guideline Violations</h3>
+                        <div id="violations-list" class="violations-list">
+                            <div class="no-violations"><i class="fa-solid fa-circle-check"></i> All parameter levels comply with WHO standards.</div>
+                        </div>
+                    </div>
+
+                    <!-- Remediation Directives -->
+                    <div class="glass-card remediation-card">
+                        <h3><i class="fa-solid fa-screwdriver-wrench"></i> AI Purification & Treatment Directives</h3>
+                        <ul id="remediations-list" class="remediations-list">
+                            <li><i class="fa-solid fa-check"></i> Water sample complies with safety standards. No action required.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BATCH CSV PREDICTOR -->
+        <section id="tab-batch" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-file-csv"></i> Batch Water Quality CSV Risk Assessment</h2>
+                </div>
+                <p class="description-text">Upload a water samples CSV file containing standard parameter columns to process batch risk scores and AI potability predictions.</p>
+                
+                <div class="drop-zone" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <p>Drag and drop water CSV file here or <span>browse file</span></p>
+                    <input type="file" id="batch-file-input" accept=".csv">
+                </div>
+
+                <div class="batch-actions">
+                    <button id="process-batch-btn" class="btn-primary" disabled>
+                        <i class="fa-solid fa-bolt"></i> Run Batch Prediction & Risk Scoring
+                    </button>
+                    <button id="download-report-btn" class="btn-secondary" style="display: none;">
+                        <i class="fa-solid fa-download"></i> Download Risk Report CSV
+                    </button>
+                </div>
+
+                <div id="batch-results-container" class="batch-results-container" style="display: none;">
+                    <h3><i class="fa-solid fa-table"></i> Processed Batch Results</h3>
+                    <div class="table-wrapper">
+                        <table id="batch-table" class="data-table">
+                            <thead>
+                                <tr id="batch-table-head"></tr>
+                            </thead>
+                            <tbody id="batch-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: MODEL BENCHMARK -->
+        <section id="tab-benchmark" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Deep Learning Model Benchmark & Comparison</h2>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="data-table benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Model Architecture</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>ROC-AUC</th>
+                                <th>Decision Threshold</th>
+                            </tr>
+                        </thead>
+                        <tbody id="benchmark-table-body">
+                            <tr><td colspan="7" class="loading-cell"><i class="fa-solid fa-spinner fa-spin"></i> Loading benchmark metrics...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="plots-grid">
+                    <div class="plot-card">
+                        <h3><i class="fa-solid fa-chart-area"></i> ROC Curves Comparison</h3>
+                        <img src="/api/plots/roc_curves.png" alt="ROC Curves Plot" class="plot-img" onerror="this.style.display='none'">
+                    </div>
+                    <div class="plot-card">
+                        <h3><i class="fa-solid fa-table-cells"></i> Test Set Confusion Matrices</h3>
+                        <img src="/api/plots/confusion_matrices.png" alt="Confusion Matrices Plot" class="plot-img" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: FEATURE PIPELINE -->
+        <section id="tab-pipeline" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-gears"></i> Feature Engineering & Pipeline Details</h2>
+                </div>
+                <div class="pipeline-grid">
+                    <div class="pipeline-card">
+                        <div class="p-icon"><i class="fa-solid fa-flask"></i></div>
+                        <h3>23 Engineered Features</h3>
+                        <p>Chemical interaction ratios, WHO hazard indices, log-scale transforms, and PCA latent features created to capture non-linear water parameter dynamics.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="p-icon"><i class="fa-solid fa-wand-magic"></i></div>
+                        <h3>Iterative MICE Imputation</h3>
+                        <p>Multivariate Imputation by Chained Equations (MICE) fitted on the train split to impute missing values without data leakage.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="p-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3>SMOTE Oversampling</h3>
+                        <p>Synthetic Minority Over-sampling Technique applied to achieve 50:50 target balance for non-potable and potable samples.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="p-icon"><i class="fa-solid fa-wave-square"></i></div>
+                        <h3>Quantile Normalization</h3>
+                        <p>Non-linear mapping of skewed physical parameters to normal Gaussian distribution for deep learning gradient stability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

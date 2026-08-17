@@ -1,0 +1,92 @@
+{
+    "CatBoost": {
+        "accuracy": 0.8232,
+        "precision": 0.926,
+        "recall": 0.6529,
+        "f1_score": 0.7658,
+        "roc_auc": 0.9145,
+        "optimal_threshold": 0.54,
+        "confusion_matrix": [
+            [
+                671,
+                29
+            ],
+            [
+                193,
+                363
+            ]
+        ]
+    },
+    "DNN": {
+        "accuracy": 0.8073,
+        "precision": 0.8792,
+        "recall": 0.6547,
+        "f1_score": 0.7505,
+        "roc_auc": 0.8989,
+        "optimal_threshold": 0.49,
+        "confusion_matrix": [
+            [
+                650,
+                50
+            ],
+            [
+                192,
+                364
+            ]
+        ]
+    },
+    "TabNet": {
+        "accuracy": 0.8209,
+        "precision": 0.8621,
+        "recall": 0.7086,
+        "f1_score": 0.7779,
+        "roc_auc": 0.9031,
+        "optimal_threshold": 0.54,
+        "confusion_matrix": [
+            [
+                637,
+                63
+            ],
+            [
+                162,
+                394
+            ]
+        ]
+    },
+    "FT-Transformer": {
+        "accuracy": 0.7946,
+        "precision": 0.9967,
+        "recall": 0.5378,
+        "f1_score": 0.6986,
+        "roc_auc": 0.7698,
+        "optimal_threshold": 0.39,
+        "confusion_matrix": [
+            [
+                699,
+                1
+            ],
+            [
+                257,
+                299
+            ]
+        ]
+    },
+    "Ensemble": {
+        "accuracy": 0.8248,
+        "precision": 0.8981,
+        "recall": 0.6817,
+        "f1_score": 0.7751,
+        "roc_auc": 0.9183,
+        "optimal_threshold": 0.48,
+        "confusion_matrix": [
+            [
+                657,
+                43
+            ],
+            [
+                177,
+                379
+            ]
+        ]
+    }
+}
